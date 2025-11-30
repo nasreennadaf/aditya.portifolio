@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Aditya Deshmukh - Portfolio</title>
+
+    <!-- GOOGLE FONT -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* ===========================
+           PROFESSIONAL BLUE THEME
+        ==============================*/
+        :root {
+            --bg: #eef3ff;
+            --light: #ffffff;
+            --text: #1a2a42;
+            --muted: #5f7593;
+            --primary: #2563eb;
+            --primary-dark: #1e4ed8;
+            --shadow: rgba(0, 0, 0, 0.08);
+            --radius: 14px;
+            --transition: 0.25s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Inter", sans-serif;
+        }
+
+        body {
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        /* ===========================
+            NAVIGATION BAR
+        ==============================*/
+        header {
+            background: var(--light);
+            padding: 18px 40px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 3px 12px var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            gap: 32px;
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--muted);
+            transition: var(--transition);
+            padding-bottom: 4px;
+            border-bottom: 2px solid transparent;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: var(--primary);
+            border-bottom: 2px solid var(--primary);
+        }
+
+        /* ===========================
+            MAIN CONTAINER
+        ==============================*/
+        .container {
+            max-width: 1080px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        h1 {
+            font-size: 38px;
+            color: var(--primary-dark);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            font-size: 24px;
+            margin: 18px 0;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        p {
+            color: var(--muted);
+            font-size: 16px;
+        }
+
+        /* ===========================
+            CARD
+        ==============================*/
+        .card {
+            background: var(--light);
+            padding: 28px;
+            border-radius: var(--radius);
+            box-shadow: 0 5px 18px var(--shadow);
+            margin-bottom: 24px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 26px rgba(0, 0, 0, 0.12);
+        }
+
+        .grid {
+            display: grid;
+            gap: 24px;
+        }
+
+        .grid-2 {
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+        }
+
+        /* ===========================
+            BUTTON
+        ==============================*/
+        .btn,
+        button {
+            background: var(--primary);
+            border: none;
+            padding: 12px 22px;
+            color: white;
+            border-radius: var(--radius);
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: var(--transition);
+        }
+
+        .btn:hover,
+        button:hover {
+            background: var(--primary-dark);
+        }
+
+        /* ===========================
+            INPUTS
+        ==============================*/
+        input,
+        textarea {
+            width: 100%;
+            padding: 14px;
+            border-radius: var(--radius);
+            border: 1px solid #d3dbeb;
+            margin-bottom: 14px;
+            font-size: 15px;
+        }
+
+        /* ===========================
+            MULTI-PAGE SECTIONS
+        ==============================*/
+        section {
+            display: none;
+            animation: fadeIn 0.4s ease;
+        }
+
+        section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        footer {
+            text-align: center;
+            color: var(--muted);
+            margin: 40px 0 20px;
+        }
+    </style>
+
+    <script>
+        /* PAGE SWITCHER */
+        function showPage(page) {
+            document.querySelectorAll("section").forEach(sec => sec.classList.remove("active"));
+            document.getElementById(page).classList.add("active");
+
+            document.querySelectorAll("nav a").forEach(a => a.classList.remove("active"));
+            document.getElementById("nav-" + page).classList.add("active");
+        }
+
+        window.onload = () => showPage("home");
+    </script>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav>
+            <a id="nav-home" href="#" onclick="showPage('home')">Home</a>
+            <a id="nav-skills" href="#" onclick="showPage('skills')">Skills</a>
+            <a id="nav-projects" href="#" onclick="showPage('projects')">Projects</a>
+            <a id="nav-certificates" href="#" onclick="showPage('certificates')">Certificates</a>
+            <a id="nav-contact" href="#" onclick="showPage('contact')">Contact</a>
+        </nav>
+    </header>
+
+    <div class="container">
+
+        <!-- HOME -->
+        <section id="home">
+            <h1>Hi, I'm Aditya Deshmukh</h1>
+            <p>Electronics Engineer • IoT Developer • Problem Solver</p>
+
+            <div class="card">
+                <h2>About Me</h2>
+                <p>
+                    I am a Third-Year Electronics & Telecommunication Engineering student at MIT Academy of Engineering, Pune, with a strong interest in embedded systems, IoT, communication technologies, and automation. I enjoy working with sensors, microcontrollers, and real-time data to build practical and efficient engineering solutions. My focus is on applying core ENTC concepts to hands-on projects that blend hardware with programming and modern technology.
+                </p>
+
+                <br />
+                <a class="btn" onclick="showPage('projects')">View My Projects →</a>
+            </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="skills">
+            <h1>Skills</h1>
+
+            <div class="grid grid-2">
+
+                <div class="card">
+                    <h2>Electronics & Core ENTC</h2>
+                    <p>• Circuit Design</p>
+                    <p>• Microcontrollers (Arduino, ESP32, ESP8266)</p>
+                    <p>• Signal Processing Basics</p>
+                    <p>• Embedded C Programming</p>
+                </div>
+
+                <div class="card">
+                    <h2>Embedded & IoT</h2>
+                    <p>• IoT Development</p>
+                    <p>• Serial Communication (UART, I2C, SPI)</p>
+                    <p>• Real-time Data Handling</p>
+                    <p>• ESP32 / ESP8266 Projects</p>
+                </div>
+
+                <div class="card">
+                    <h2>Programming & Software</h2>
+                    <p>• C / C++</p>
+                    <p>• Python (Basics & ML)</p>
+                    <p>• HTML, CSS, JavaScript</p>
+                    <p>• Git & GitHub</p>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROJECTS -->
+        <section id="projects">
+            <h1>Projects</h1>
+
+            <div class="card">
+                <h2>PLC Automation Project – Facing Center Machine</h2>
+                <p>Designed and developed a PLC automation program with safety interlocks, sequence control & ladder logic.</p>
+            </div>
+
+            <div class="card">
+                <h2>Rock vs Mine Prediction Using ML</h2>
+                <p>Machine learning model to classify sonar signals as rock or mine using SVM/Logistic Regression.</p>
+            </div>
+
+            <div class="card">
+                <h2>Smart Dustbin Monitoring (ESP32)</h2>
+                <p>IoT-based fill-level monitoring using ultrasonic sensors & ESP32 with dashboard visualization.</p>
+            </div>
+
+        </section>
+
+        <!-- CERTIFICATES -->
+        <section id="certificates">
+            <h1>Certificates</h1>
+
+            <div class="card">
+                <h2>HTML Essentials</h2>
+                <p>Issued by: Cisco Networking Academy</p>
+                <a class="btn" target="_blank" href="https://drive.google.com/file/d/1dmxu6FPpiClnTCc-Urw5UvLxBcMoaAcp/view?usp=sharing">View Credential</a>
+            </div>
+
+            <div class="card">
+                <h2>CSS Essentials</h2>
+                <p>Issued by: Cisco Networking Academy</p>
+                <a class="btn" target="_blank" href="https://drive.google.com/file/d/18beFqR2bkVnGUHY-KRPhmIofznCzoq0_/view?usp=sharing">View Credential</a>
+            </div>
+
+            <div class="card">
+                <h2>Embedded Systems Workshop</h2>
+                <p>Issued by: MITAOE Workshop Series</p>
+                <a class="btn" target="_blank" href="#">View Credential</a>
+            </div>
+
+        </section>
+
+        <!-- CONTACT -->
+        <section id="contact">
+            <h1>Contact Me</h1>
+
+            <div class="card">
+                <h2>Send a Message</h2>
+
+                <form>
+                    <input type="text" placeholder="Your name" required>
+                    <input type="email" placeholder="Your email" required>
+                    <textarea rows="4" placeholder="Your message" required></textarea>
+                    <button type="submit">Send Message</button>
+                </form>
+            </div>
+        </section>
+
+    </div>
+
+    <footer>
+        © 2025 Aditya Deshmukh — All Rights Reserved
+    </footer>
+
+</body>
+
+</html>
